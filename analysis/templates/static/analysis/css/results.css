@@ -1,0 +1,59 @@
+/* ================================================
+   AI Face Analyzer — Results Page Extra Styles
+   ================================================ */
+
+/* Print styles */
+@media print {
+  .navbar,
+  .scroll-progress,
+  .results-actions,
+  .footer,
+  .toast-container {
+    display: none !important;
+  }
+
+  .results-page {
+    padding-top: 24px;
+  }
+
+  .result-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+  }
+
+  .results-grid,
+  .results-grid-3 {
+    display: block;
+  }
+
+  .results-grid > *,
+  .results-grid-3 > * {
+    margin-bottom: 24px;
+  }
+}
+
+/* Results page specific layout tweaks */
+.results-page .container {
+  padding-top: 8px;
+}
+
+.results-grid > *,
+.results-grid-3 > * {
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.results-grid > *:hover,
+.results-grid-3 > *:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Extra card body spacing */
+.result-card-body > * + * {
+  margin-top: 1rem;
+}
+
+/* Make gauge SVG gradient work cross-browser */
+.gauge-fill {
+  stroke: url(#gaugeGradient);
+}

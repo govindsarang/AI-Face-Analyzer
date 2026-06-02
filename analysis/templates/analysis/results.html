@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your AI Face Analysis Report — detailed facial measurements, ratios, symmetry scores, and shape analysis.">
+  <title>Analysis Report — AI Face Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'analysis/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'analysis/css/results.css' %}">
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-logo" aria-label="AI Face Analyzer Home">
+        <div class="navbar-logo-icon" aria-hidden="true">🧠</div>
+        <span>FaceAI</span>
+      </a>
+      <ul class="navbar-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#camera">Analyze Again</a></li>
+      </ul>
+      <div class="navbar-cta">
+        <a href="/#camera" class="btn btn-primary btn-sm">New Analysis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       RESULTS PAGE
+  ============================================================ -->
+  <main class="results-page" id="results-main">
+
+    <!-- Results Header -->
+    <header class="results-header">
+      <div class="container">
+        <div class="results-badge">
+          <span aria-hidden="true">✅</span>
+          Analysis Complete
+        </div>
+        <h1 class="results-title">Your Face Analysis Report</h1>
+        <p class="results-timestamp" id="results-timestamp" aria-live="polite">Generating report…</p>
+        <div class="results-actions">
+          <a href="/#camera" class="btn btn-primary">
+            <span aria-hidden="true">🔄</span>
+            Analyze Again
+          </a>
+          <button class="btn btn-secondary" id="btn-print" type="button" onclick="window.print()">
+            <span aria-hidden="true">🖨️</span>
+            Print Report
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- Row 1: Measurements + Ratios -->
+      <div class="results-grid">
+
+        <!-- Measurements Card -->
+        <div class="result-card animate-fade-up">
+          <div class="result-card-header">
+            <div class="result-card-icon icon-blue" aria-hidden="true">📏</div>
+            <div>
+              <h2 class="result-card-title">Face Measurements</h2>
+              <p class="result-card-subtitle">Raw pixel measurements from landmark detection</p>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div id="results-measurements" role="list" aria-label="Face measurements">
+              <!-- Rendered by JavaScript -->
+              <div class="metric-row">
+                <span class="metric-label">Face Width</span>
+                <span class="metric-value">Loading…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ratios Card -->
+        <div class="result-card animate-fade-up delay-100">
+          <div class="result-card-header">
+            <div class="result-card-icon icon-purple" aria-hidden="true">📊</div>
+            <div>
+              <h2 class="result-card-title">Face Ratios</h2>
+              <p class="result-card-subtitle">Proportional relationships between facial features</p>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div id="results-ratios" role="list" aria-label="Face ratios">
+              <!-- Rendered by JavaScript -->
+              <div class="ratio-item">
+                <div class="ratio-header">
+                  <span class="ratio-label">Loading…</span>
+                  <span class="ratio-value">—</span>
+                </div>
+                <div class="ratio-bar-track">
+                  <div class="ratio-bar-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Analysis + Symmetry + Validation -->
+      <div class="results-grid-3">
+
+        <!-- Analysis Card -->
+        <div class="result-card animate-fade-up">
+          <div class="result-card-header">
+            <div class="result-card-icon icon-purple" aria-hidden="true">🔷</div>
+            <div>
+              <h2 class="result-card-title">Shape Analysis</h2>
+              <p class="result-card-subtitle">Face shape and feature assessments</p>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div id="results-analysis" role="list" aria-label="Face shape analysis">
+              <!-- Rendered by JavaScript -->
+              <div class="analysis-item">
+                <span class="analysis-label">Loading…</span>
+                <span class="badge badge-gray">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Symmetry Card -->
+        <div class="result-card animate-fade-up delay-100">
+          <div class="result-card-header">
+            <div class="result-card-icon icon-green" aria-hidden="true">⚖️</div>
+            <div>
+              <h2 class="result-card-title">Symmetry</h2>
+              <p class="result-card-subtitle">Bilateral symmetry measurement</p>
+            </div>
+          </div>
+          <div class="result-card-body">
+
+            <!-- Symmetry Gauge -->
+            <div class="symmetry-gauge" aria-label="Symmetry rating gauge">
+              <div class="gauge-circle">
+                <svg class="gauge-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#2563eb"/>
+                      <stop offset="100%" stop-color="#06b6d4"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge-track" cx="50" cy="50" r="45"/>
+                  <circle class="gauge-fill" id="gauge-fill" cx="50" cy="50" r="45"/>
+                </svg>
+                <div class="gauge-text">
+                  <div class="gauge-value" id="gauge-value">—</div>
+                  <div class="gauge-label">Symmetry</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="results-symmetry" role="list" aria-label="Symmetry details">
+              <!-- Rendered by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Card -->
+        <div class="result-card animate-fade-up delay-200">
+          <div class="result-card-header">
+            <div class="result-card-icon icon-teal" aria-hidden="true">✅</div>
+            <div>
+              <h2 class="result-card-title">Validation</h2>
+              <p class="result-card-subtitle">Quality checks for reliable results</p>
+            </div>
+          </div>
+          <div class="result-card-body">
+            <div id="results-validation" role="list" aria-label="Validation checks">
+              <!-- Rendered by JavaScript -->
+              <div class="validation-item">
+                <div class="validation-icon warn">⏳</div>
+                <div class="validation-text">
+                  <div class="validation-text-label">Loading validation…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Overall Summary Banner -->
+      <div class="result-card animate-fade-up" id="summary-card" style="margin-bottom: 0;">
+        <div class="result-card-header">
+          <div class="result-card-icon icon-blue" aria-hidden="true">📋</div>
+          <div>
+            <h2 class="result-card-title">Summary</h2>
+            <p class="result-card-subtitle">Overall assessment from AI analysis pipeline</p>
+          </div>
+        </div>
+        <div class="result-card-body">
+          <div id="results-summary" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8;">
+            <!-- Rendered by JavaScript -->
+            <p>Processing summary…</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-logo">
+            <div class="footer-brand-logo-icon" aria-hidden="true">🧠</div>
+            <span>FaceAI</span>
+          </div>
+          <p class="footer-brand-desc">
+            Advanced facial analysis powered by Google MediaPipe and OpenCV.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#camera">Analyze Again</a></li>
+            <li><a href="/#features">Features</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Technology</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#">MediaPipe AI</a></li>
+            <li><a href="#">OpenCV</a></li>
+            <li><a href="#">Django</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-text">© 2026 AI Face Analyzer. Built with Django + MediaPipe + OpenCV.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="{% static 'analysis/js/script.js' %}"></script>
+  <script>
+    // Extra: render summary card
+    document.addEventListener('DOMContentLoaded', function() {
+      const summaryEl = document.getElementById('results-summary');
+      const data = JSON.parse(sessionStorage.getItem('faceAnalysisResults') || 'null');
+      if (data && data.analysis && summaryEl) {
+        summaryEl.innerHTML = `
+          <p>
+            Your face has been analyzed successfully. The AI detected a
+            <strong>${data.analysis.face_shape || 'Unknown'}</strong> face shape
+            with a symmetry rating of <strong>${data.symmetry?.rating || '—'}%</strong>.
+            All validation checks ${data.validation?.face_detected && data.validation?.distance_valid ? 'passed' : 'require attention'}.
+          </p>
+          <p style="margin-top:12px; color: var(--text-muted); font-size: 0.8125rem;">
+            Results are based on facial landmark detection and geometric ratio analysis.
+            For clinical assessments, consult a qualified professional.
+          </p>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

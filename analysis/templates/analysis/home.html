@@ -1,0 +1,394 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Face Analyzer — Analyze facial structure, symmetry, measurements, and ratios using advanced MediaPipe AI technology in real time.">
+  <meta name="theme-color" content="#2563eb">
+  <title>AI Face Analyzer — Advanced Facial Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'analysis/css/style.css' %}">
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-logo" aria-label="AI Face Analyzer Home">
+        <div class="navbar-logo-icon" aria-hidden="true">🧠</div>
+        <span>FaceAI</span>
+      </a>
+      <ul class="navbar-links" role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#camera">Analyze</a></li>
+        <li><a href="#camera">How it Works</a></li>
+      </ul>
+      <div class="navbar-cta">
+        <a href="#camera" class="btn btn-primary btn-sm">Start Analysis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-up">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Powered by MediaPipe AI
+          </div>
+
+          <h1 class="hero-title animate-fade-up delay-100" id="hero-title">
+            Analyze Your Face<br>
+            with <span class="highlight">AI Precision</span>
+          </h1>
+
+          <p class="hero-description animate-fade-up delay-200">
+            Advanced facial analysis using Google's MediaPipe technology. Measure face proportions, detect symmetry, analyze ratios, and generate a detailed AI report — all in real time.
+          </p>
+
+          <div class="hero-actions animate-fade-up delay-300">
+            <button class="btn btn-primary btn-lg" id="hero-analyze-btn" type="button">
+              <span aria-hidden="true">🔬</span>
+              Start Analyzing
+            </button>
+            <a href="#features" class="btn btn-secondary btn-lg">
+              View Features
+            </a>
+          </div>
+
+          <div class="hero-stats animate-fade-up delay-400">
+            <div class="hero-stat">
+              <div class="hero-stat-value">478</div>
+              <div class="hero-stat-label">Landmarks Detected</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">7+</div>
+              <div class="hero-stat-label">Analysis Modules</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">Real-time</div>
+              <div class="hero-stat-label">Processing Speed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="hero-visual animate-fade-up delay-200" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-face-preview">
+              <div class="face-scan-graphic">
+                <div class="face-scan-oval"></div>
+                <div class="face-scan-line"></div>
+                <div class="face-scan-dots">
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                  <div class="face-scan-dot"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-metrics">
+              <div class="metric-chip">
+                <span class="metric-chip-icon">📐</span>
+                <span class="metric-chip-text">Measurements</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-chip-icon">⚖️</span>
+                <span class="metric-chip-text">Symmetry</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-chip-icon">📊</span>
+                <span class="metric-chip-text">Ratios</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-chip-icon">📋</span>
+                <span class="metric-chip-text">AI Report</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES SECTION
+  ============================================================ -->
+  <section class="section section-alt" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Capabilities</span>
+        <h2 class="section-title" id="features-title">Everything You Need for<br>Complete Face Analysis</h2>
+        <p class="section-subtitle">
+          Seven specialized analysis modules working together to deliver a comprehensive facial assessment report.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card animate-fade-up">
+          <div class="feature-icon">
+            <span>📏</span>
+          </div>
+          <h3 class="feature-title">Face Measurements</h3>
+          <p class="feature-description">
+            Precisely measures face width, face height, eye distance, mouth width, nose width, and jaw width using 478 MediaPipe landmarks.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-100">
+          <div class="feature-icon">
+            <span>📊</span>
+          </div>
+          <h3 class="feature-title">Face Ratios</h3>
+          <p class="feature-description">
+            Calculates key facial ratios including face, eye, mouth, nose, and jaw proportions for aesthetic analysis and comparison.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-200">
+          <div class="feature-icon">
+            <span>🔷</span>
+          </div>
+          <h3 class="feature-title">Face Shape Analysis</h3>
+          <p class="feature-description">
+            Identifies your face shape — Oval, Round, Square, Heart, Diamond, or Oblong — with detailed characteristic breakdown.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-300">
+          <div class="feature-icon">
+            <span>⚖️</span>
+          </div>
+          <h3 class="feature-title">Facial Symmetry</h3>
+          <p class="feature-description">
+            Measures bilateral symmetry across nose, jaw, and overall facial structure. Outputs a symmetry score and quality rating.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-100">
+          <div class="feature-icon">
+            <span>🎯</span>
+          </div>
+          <h3 class="feature-title">Head Position Validation</h3>
+          <p class="feature-description">
+            Validates yaw and pitch ratios to ensure the head is correctly positioned — straight-facing — before running analysis.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-200">
+          <div class="feature-icon">
+            <span>✅</span>
+          </div>
+          <h3 class="feature-title">Face Validation</h3>
+          <p class="feature-description">
+            Ensures a valid face is detected at appropriate distance and scale before any analysis runs, preventing erroneous results.
+          </p>
+        </article>
+
+        <article class="feature-card animate-fade-up delay-300">
+          <div class="feature-icon">
+            <span>📋</span>
+          </div>
+          <h3 class="feature-title">AI Generated Report</h3>
+          <p class="feature-description">
+            A comprehensive, human-readable report summarizing all analysis results — measurements, symmetry, shape, and validation status.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAMERA SECTION
+  ============================================================ -->
+  <section class="section camera-section" id="camera" aria-labelledby="camera-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Live Analysis</span>
+        <h2 class="section-title" id="camera-title">Position Your Face & Analyze</h2>
+        <p class="section-subtitle">
+          Start your camera, ensure good lighting, look straight ahead, then capture and analyze.
+        </p>
+      </div>
+
+      <div class="camera-layout">
+
+        <!-- Camera Preview -->
+        <div class="camera-preview-wrap">
+          <div class="camera-frame" id="camera-frame" role="region" aria-label="Camera preview">
+
+            <!-- Placeholder (visible before camera starts) -->
+            <div class="camera-placeholder" id="camera-placeholder" aria-hidden="true">
+              <div class="camera-placeholder-icon">📷</div>
+              <div class="camera-placeholder-text">Camera preview will appear here</div>
+            </div>
+
+            <!-- Live video feed -->
+            <video id="video-feed" autoplay playsinline muted
+                   aria-label="Live camera feed"
+                   style="display:none; width:100%; height:100%; object-fit:cover;">
+            </video>
+
+            <!-- Corner overlay guides -->
+            <div class="camera-overlay-corners" aria-hidden="true">
+              <div class="camera-corner tl"></div>
+              <div class="camera-corner tr"></div>
+              <div class="camera-corner bl"></div>
+              <div class="camera-corner br"></div>
+            </div>
+
+            <!-- Status bar (shows when camera is active) -->
+            <div class="camera-status-bar" aria-live="polite">
+              <div class="camera-live-badge">
+                <div class="camera-live-dot" aria-hidden="true"></div>
+                LIVE
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hidden canvas for frame capture -->
+          <canvas id="capture-canvas" style="display:none;" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- Camera Controls Panel -->
+        <aside class="camera-panel" aria-label="Camera controls">
+          <div>
+            <h3 class="camera-panel-title">Camera Controls</h3>
+            <p class="camera-panel-description">
+              Use the controls below to start your webcam, position your face, and run the AI analysis.
+            </p>
+          </div>
+
+          <div class="camera-controls">
+            <button class="btn btn-primary btn-lg" id="btn-start-camera" type="button">
+              <span aria-hidden="true">📷</span>
+              Start Camera
+            </button>
+            <button class="btn btn-danger btn-lg" id="btn-stop-camera" type="button" style="display:none;">
+              <span aria-hidden="true">⏹</span>
+              Stop Camera
+            </button>
+            <button class="btn btn-success btn-lg" id="btn-analyze" type="button" disabled>
+              <span aria-hidden="true">🔬</span>
+              Analyze Face
+            </button>
+          </div>
+
+          <div class="camera-status-msg" id="camera-status-msg" role="status" aria-live="polite">
+            Click "Start Camera" to begin.
+          </div>
+
+          <div class="camera-tip-card">
+            <div class="camera-tip-title">
+              <span aria-hidden="true">💡</span>
+              Tips for Best Results
+            </div>
+            <ul class="camera-tips-list" aria-label="Tips for best analysis results">
+              <li>Ensure good, even front lighting</li>
+              <li>Look straight at the camera</li>
+              <li>Keep your full face in the frame</li>
+              <li>Remove glasses if possible</li>
+              <li>Maintain a neutral expression</li>
+              <li>Sit at arm's length from screen</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOADING OVERLAY
+  ============================================================ -->
+  <div class="loading-overlay" id="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-live="assertive">
+    <div class="loading-card">
+      <div class="loading-spinner-wrap" aria-hidden="true">
+        <div class="loading-spinner"></div>
+        <div class="loading-spinner-inner"></div>
+        <div class="loading-icon">🧠</div>
+      </div>
+      <h2 class="loading-title" id="loading-title">Analyzing Face…</h2>
+      <p class="loading-subtitle">Our AI is processing your facial data</p>
+      <div class="loading-progress" aria-hidden="true">
+        <div class="loading-progress-bar"></div>
+      </div>
+      <div class="loading-steps" aria-label="Processing steps" role="list">
+        <!-- Steps injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-logo">
+            <div class="footer-brand-logo-icon" aria-hidden="true">🧠</div>
+            <span>FaceAI</span>
+          </div>
+          <p class="footer-brand-desc">
+            Advanced facial analysis powered by Google MediaPipe and OpenCV. Professional-grade measurements, symmetry analysis, and AI-generated reports.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Analysis</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#camera">Start Camera</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#features">Face Measurements</a></li>
+            <li><a href="#features">Symmetry Analysis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Technology</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#">MediaPipe AI</a></li>
+            <li><a href="#">OpenCV</a></li>
+            <li><a href="#">Django</a></li>
+            <li><a href="#">Python</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-text">© 2026 AI Face Analyzer. Built with Django + MediaPipe + OpenCV.</p>
+        <p class="footer-bottom-text">Real-time facial analysis technology.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="{% static 'analysis/js/script.js' %}"></script>
+</body>
+</html>
