@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis History — AI Face Analyzer</title>
+  <link rel="stylesheet" href="{% static 'analysis/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'analysis/css/history.css' %}">
+</head>
+<body>
+  <main class="history-page">
+    <header class="history-header">
+      <div>
+        <p class="eyebrow">Analysis History</p>
+        <h1>Your saved face analysis reports</h1>
+      </div>
+    </header>
+
+    <section class="history-table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Shape</th>
+            <th>Symmetry</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for analysis in analyses %}
+          <tr>
+            <td>{{ analysis.id }}</td>
+            <td>{{ analysis.created_at|date:"Y-m-d h:i A" }}</td>
+            <td>{{ analysis.face_shape }}</td>
+            <td>{{ analysis.symmetry_level }}</td>
+            <td>
+              <a href="{% url 'analysis_detail' analysis.id %}" class="btn btn-primary btn-sm">
+                View Report
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="empty-state">No analysis history available yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

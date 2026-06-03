@@ -1,5 +1,5 @@
 import json
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -10,6 +10,34 @@ from face_pipeline import run_face_pipeline
 from face_landmarker_service import detect_face_landmarks
 from face_validation import validate_face
 from head_position import (calculate_yaw_ratio,calculate_pitch_ratio,validate_face_position)
+from analysis.models import FaceAnalysis
+
+def analysis_history(request):
+
+    analyses = FaceAnalysis.objects.all().order_by("-created_at")
+
+    return render(
+        request,
+        "analysis/history.html",
+        {
+            "analyses": analyses
+        }
+    )
+
+
+def analysis_detail(request, pk):
+
+    analysis = get_object_or_404(FaceAnalysis, pk=pk)
+
+    return render(
+        request,
+        "analysis/history_detail.html",
+        {
+            "analysis": analysis
+        }
+    )
+
+
 def home(request):
     """Render the home / camera page."""
     return render(request, "analysis/home.html")
@@ -123,6 +151,20 @@ def analyze(request):
             landmarks,
             frame_width,
             frame_height
+        )
+
+        analysis_data = pipeline_result["analysis"]
+        symmetry_data = pipeline_result["symmetry_analysis"]
+
+        FaceAnalysis.objects.create(
+            face_shape=analysis_data["face_shape"],
+            jaw_analysis=analysis_data["jaw"],
+            nose_analysis=analysis_data["nose"],
+            mouth_analysis=analysis_data["mouth"],
+            eye_spacing_analysis=analysis_data["eye_spacing"],
+            symmetry_level=symmetry_data["symmetry_level"],
+            average_difference=symmetry_data["average_difference"],
+            report=pipeline_result["report"]
         )
 
         pipeline_result["validation"] = {
